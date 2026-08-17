@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prioriza — Decida o que merece sua atenção agora</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+
+        <header class="topbar">
+            <a class="topbar__marca" href="#" data-view="inicio">Prioriza</a>
+            <nav class="topbar__nav" aria-label="Navegação principal">
+                <a class="topbar__link is-active" href="#" data-view="inicio">Início</a>
+                <a class="topbar__link" href="#" data-view="projetos">Projetos</a>
+            </nav>
+        </header>
+
+        <main class="main">
+
+            <section class="hero" id="inicioView">
+                <p class="hero__marca">Prioriza</p>
+                <h1 class="hero__titulo">Decida o que merece sua atenção <em>agora.</em></h1>
+                <div class="hero__rodape">
+                    <p class="hero__texto">Seus projetos organizados por prioridade, para você saber por onde começar.</p>
+                    <button class="btn btn--primario" id="btnAbrirModal" type="button">+ Novo projeto</button>
+                </div>
+                <div class="hero__resumo" id="resumoProjetos">
+                    <span><strong id="totalProjetos">0</strong> projetos</span>
+                    <span class="hero__resumo-sep">·</span>
+                    <span><strong id="totalEmAndamento">0</strong> em andamento</span>
+                    <span class="hero__resumo-sep">·</span>
+                    <span><strong id="totalConcluidos">0</strong> concluídos</span>
+                    <span class="hero__resumo-sep">·</span>
+                    <span><strong id="totalBacklog">0</strong> em backlog</span>
+                </div>
+            </section>
+
+            <section class="secao" id="projetoPrioritarioSection">
+                <div class="secao__cabecalho">
+                    <h2 class="secao__titulo">O que fazer agora?</h2>
+                    <span class="secao__indice">01</span>
+                </div>
+
+                <article class="destaque" id="projetoPrioritario" hidden>
+                    <div class="destaque__topo">
+                        <span class="etiqueta" id="prioritarioStatus">Em andamento</span>
+                        <span class="destaque__prioridade">Prioridade <strong id="prioritarioScore">18</strong></span>
+                    </div>
+                    <h3 class="destaque__nome" id="prioritarioNome">Terminar curso de Java</h3>
+                    <p class="destaque__descricao" id="prioritarioDescricao">Finalizar o módulo atual e praticar os conceitos aprendidos.</p>
+                    <div class="destaque__progresso">
+                        <div class="barra" aria-label="Progresso">
+                            <div class="barra__preenchimento" id="prioritarioProgresso" style="width: 75%"></div>
+                        </div>
+                        <span class="destaque__percentual" id="prioritarioPercentual">75%</span>
+                    </div>
+                    <button class="btn btn--borda" type="button" data-acao="continuar">Continuar</button>
+                </article>
+
+                <div class="vazio vazio--destaque" id="projetoPrioritarioEmpty">
+                    <p class="vazio__texto">Nenhum projeto definido como prioridade.</p>
+                </div>
+            </section>
+
+            <section class="secao" id="projetosView">
+                <div class="secao__cabecalho secao__cabecalho--espacada">
+                    <div class="secao__titulo-bloco">
+                        <h2 class="secao__titulo">Seus projetos</h2>
+                        <span class="secao__indice">02</span>
+                    </div>
+                    <div class="filtros" id="filtros">
+                        <button class="filtro is-active" type="button" data-filtro="todos">Todos</button>
+                        <button class="filtro" type="button" data-filtro="backlog">Backlog</button>
+                        <button class="filtro" type="button" data-filtro="em-andamento">Em andamento</button>
+                        <button class="filtro" type="button" data-filtro="concluido">Concluído</button>
+                    </div>
+                </div>
+
+                <div class="lista" id="listaProjetos">
+
+                    <article class="card-projeto" data-id="1" data-status="em-andamento">
+                        <div class="card-projeto__indice">01</div>
+                        <div class="card-projeto__info">
+                            <h3 class="card-projeto__nome">Terminar curso de Java</h3>
+                            <div class="card-projeto__meta">
+                                <span class="etiqueta etiqueta--em-andamento">Em andamento</span>
+                                <span class="barra barra--meta"><span class="barra__preenchimento" style="width: 75%"></span></span>
+                                <span class="card-projeto__percentual">75%</span>
+                            </div>
+                            <div class="card-projeto__acoes">
+                                <button class="texto-botao" type="button" data-acao="priorizar">Priorizar</button>
+                                <button class="texto-botao" type="button" data-acao="editar">Editar</button>
+                                <button class="texto-botao texto-botao--perigo" type="button" data-acao="excluir">Excluir</button>
+                            </div>
+                        </div>
+                        <div class="card-projeto__score">
+                            <span class="card-projeto__score-rotulo">Prioridade</span>
+                            <strong class="card-projeto__score-valor">18</strong>
+                        </div>
+                    </article>
+
+                    <article class="card-projeto" data-id="2" data-status="backlog">
+                        <div class="card-projeto__indice">02</div>
+                        <div class="card-projeto__info">
+                            <h3 class="card-projeto__nome">Melhorar meu GitHub</h3>
+                            <div class="card-projeto__meta">
+                                <span class="etiqueta">Backlog</span>
+                            </div>
+                            <div class="card-projeto__acoes">
+                                <button class="texto-botao" type="button" data-acao="priorizar">Priorizar</button>
+                                <button class="texto-botao" type="button" data-acao="editar">Editar</button>
+                                <button class="texto-botao texto-botao--perigo" type="button" data-acao="excluir">Excluir</button>
+                            </div>
+                        </div>
+                        <div class="card-projeto__score">
+                            <span class="card-projeto__score-rotulo">Prioridade</span>
+                            <strong class="card-projeto__score-valor">15</strong>
+                        </div>
+                    </article>
+
+                    <article class="card-projeto" data-id="3" data-status="backlog">
+                        <div class="card-projeto__indice">03</div>
+                        <div class="card-projeto__info">
+                            <h3 class="card-projeto__nome">Projeto de IA</h3>
+                            <div class="card-projeto__meta">
+                                <span class="etiqueta">Backlog</span>
+                            </div>
+                            <div class="card-projeto__acoes">
+                                <button class="texto-botao" type="button" data-acao="priorizar">Priorizar</button>
+                                <button class="texto-botao" type="button" data-acao="editar">Editar</button>
+                                <button class="texto-botao texto-botao--perigo" type="button" data-acao="excluir">Excluir</button>
+                            </div>
+                        </div>
+                        <div class="card-projeto__score">
+                            <span class="card-projeto__score-rotulo">Prioridade</span>
+                            <strong class="card-projeto__score-valor">13</strong>
+                        </div>
+                    </article>
+
+                    <article class="card-projeto" data-id="4" data-status="backlog">
+                        <div class="card-projeto__indice">04</div>
+                        <div class="card-projeto__info">
+                            <h3 class="card-projeto__nome">Criar portfólio</h3>
+                            <div class="card-projeto__meta">
+                                <span class="etiqueta">Backlog</span>
+                            </div>
+                            <div class="card-projeto__acoes">
+                                <button class="texto-botao" type="button" data-acao="priorizar">Priorizar</button>
+                                <button class="texto-botao" type="button" data-acao="editar">Editar</button>
+                                <button class="texto-botao texto-botao--perigo" type="button" data-acao="excluir">Excluir</button>
+                            </div>
+                        </div>
+                        <div class="card-projeto__score">
+                            <span class="card-projeto__score-rotulo">Prioridade</span>
+                            <strong class="card-projeto__score-valor">10</strong>
+                        </div>
+                    </article>
+
+                </div>
+
+                <div class="vazio" id="estadoVazio">
+                    <p class="vazio__rotulo">Nenhum projeto</p>
+                    <h3 class="vazio__titulo">Comece adicionando seu primeiro projeto.</h3>
+                    <button class="btn btn--borda" id="btnAbrirModalVazio" type="button">Adicionar projeto</button>
+                </div>
+            </section>
+
+            <footer class="rodape">
+                <span>Prioriza — ferramenta pessoal para decidir o que fazer primeiro.</span>
+            </footer>
+
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="modalProjeto" hidden aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+            <header class="modal__cabecalho">
+                <h2 class="modal__titulo" id="modalTitulo">Novo projeto</h2>
+                <button class="modal__fechar" id="btnFecharModal" type="button" aria-label="Fechar">&times;</button>
+            </header>
+            <form class="form" id="formProjeto">
+                <div class="form__campo">
+                    <label class="form__rotulo" for="inputNome">Nome</label>
+                    <input class="form__input" type="text" id="inputNome" name="nome" placeholder="Nome do projeto" required>
+                </div>
+                <div class="form__campo">
+                    <label class="form__rotulo" for="inputDescricao">Descrição</label>
+                    <textarea class="form__input" id="inputDescricao" name="descricao" placeholder="O que envolve esse projeto?" rows="3"></textarea>
+                </div>
+                <div class="form__linha">
+                    <div class="form__campo">
+                        <label class="form__rotulo" for="inputImpacto">Impacto (1 a 5)</label>
+                        <input class="form__input" type="number" id="inputImpacto" min="1" max="5" placeholder="1 a 5" required>
+                    </div>
+                    <div class="form__campo">
+                        <label class="form__rotulo" for="inputImportancia">Importância (1 a 5)</label>
+                        <input class="form__input" type="number" id="inputImportancia" min="1" max="5" placeholder="1 a 5" required>
+                    </div>
+                </div>
+                <div class="form__linha">
+                    <div class="form__campo">
+                        <label class="form__rotulo" for="inputUrgencia">Urgência (1 a 5)</label>
+                        <input class="form__input" type="number" id="inputUrgencia" min="1" max="5" placeholder="1 a 5" required>
+                    </div>
+                    <div class="form__campo">
+                        <label class="form__rotulo" for="inputAlinhamento">Alinhamento (1 a 5)</label>
+                        <input class="form__input" type="number" id="inputAlinhamento" min="1" max="5" placeholder="1 a 5" required>
+                    </div>
+                </div>
+                <div class="form__linha">
+                    <div class="form__campo">
+                        <label class="form__rotulo" for="inputEsforco">Esforço (1 a 5)</label>
+                        <input class="form__input" type="number" id="inputEsforco" min="1" max="5" placeholder="1 a 5" required>
+                    </div>
+                    <div class="form__campo" id="campoProgresso" hidden>
+                        <label class="form__rotulo" for="inputProgresso">Progresso (0 a 100)</label>
+                        <input class="form__input" type="number" id="inputProgresso" min="0" max="100" placeholder="0 a 100">
+                    </div>
+                </div>
+                <div class="form__campo" id="campoStatus" hidden>
+                    <label class="form__rotulo" for="selectStatus">Status</label>
+                    <select class="form__input" id="selectStatus">
+                        <option value="backlog">Backlog</option>
+                        <option value="andamento">Em andamento</option>
+                        <option value="concluido">Concluído</option>
+                    </select>
+                </div>
+                <footer class="form__acoes">
+                    <button class="btn btn--borda" id="btnCancelarModal" type="button">Cancelar</button>
+                    <button class="btn btn--primario" type="submit">Salvar projeto</button>
+                </footer>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
